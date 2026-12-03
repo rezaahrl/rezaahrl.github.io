@@ -21,6 +21,7 @@
   --c2: #0f766e; --c2-soft: #e2f3f0;   /* Welcome Bonus */
   --c3: #b45309; --c3-soft: #fdf1e2;   /* e-QMS */
   --c4: #6d28d9; --c4-soft: #f0ebfb;   /* itemku & Larisin */
+  --c5: #be185d; --c5-soft: #fce7f1;   /* Voicebot concept */
   --display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -29,14 +30,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0f141b; --surface: #161d27; --ink: #e8edf3; --muted: #9aa6b5; --line: #273140; --navy: #8fb6e0;
     --c1: #8fb6e0; --c1-soft: #1a2a3d; --c2: #5fd0c3; --c2-soft: #12302d;
-    --c3: #f0a65a; --c3-soft: #33240f; --c4: #b9a0f5; --c4-soft: #261d3d;
+    --c3: #f0a65a; --c3-soft: #33240f; --c4: #b9a0f5; --c4-soft: #261d3d; --c5: #f48fb8; --c5-soft: #3a1527;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f141b; --surface: #161d27; --ink: #e8edf3; --muted: #9aa6b5; --line: #273140; --navy: #8fb6e0;
   --c1: #8fb6e0; --c1-soft: #1a2a3d; --c2: #5fd0c3; --c2-soft: #12302d;
-  --c3: #f0a65a; --c3-soft: #33240f; --c4: #b9a0f5; --c4-soft: #261d3d;
+  --c3: #f0a65a; --c3-soft: #33240f; --c4: #b9a0f5; --c4-soft: #261d3d; --c5: #f48fb8; --c5-soft: #3a1527;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -63,7 +64,7 @@ a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-ra
 .summary b { color: var(--navy); }
 
 /* Project index */
-.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .index a { text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--pc); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; }
 .index a:hover { border-color: var(--pc); }
 .index .label { color: var(--pc); }
@@ -90,6 +91,12 @@ ul.points strong { color: var(--ink); }
 .p2 { --pc: var(--c2); --pcs: var(--c2-soft); }
 .p3 { --pc: var(--c3); --pcs: var(--c3-soft); }
 .p4 { --pc: var(--c4); --pcs: var(--c4-soft); }
+
+.p5 { --pc: var(--c5); --pcs: var(--c5-soft); }
+
+.doclink { display: inline-flex; align-items: center; gap: 8px; justify-self: start; text-decoration: none; font-weight: 700; color: var(--pc); border: 1px solid var(--pc); border-radius: 8px; padding: 8px 14px; font-size: 0.9rem; }
+
+.doclink:hover { background: var(--pcs); }
 .sub { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .sub:first-of-type { border-top: 0; padding-top: 0; }
 
@@ -144,6 +151,7 @@ footer { color: var(--muted); font-size: 0.82rem; text-align: center; }
     <a href="#welcome-bonus" class="p2"><span class="label">MIFX · 2026</span><strong>Welcome Bonus 2.0</strong></a>
     <a href="#eqms" class="p3"><span class="label">ARVIS · 2023–24</span><strong>e-QMS</strong></a>
     <a href="#portfolio" class="p4"><span class="label">2019–2023</span><strong>itemku &amp; Larisin</strong></a>
+    <a href="#voicebot-concept" class="p5"><span class="label">Concept · 2026</span><strong>Voicebot flow</strong></a>
   </nav>
 
   <!-- 1 -->
@@ -254,7 +262,28 @@ footer { color: var(--muted); font-size: 0.82rem; text-align: center; }
     </div>
   </article>
 
-  <footer>Muhammad Reza Aditya Herlambang · Featured projects · November 2026</footer>
+  <!-- 5 -->
+  <article class="project p5" id="voicebot-concept">
+    <header>
+      <p class="eyebrow">Concept project · Self-initiated · December 2026</p>
+      <h2>Payment-Reminder Voicebot for a Digital Bank</h2>
+    </header>
+    <p class="lede">A conversation design for an automated outbound call that reminds credit card customers of an upcoming due date, run the way I’d run a client project: brief, flow, compliance gates, test plan and KPIs. A self-initiated concept, not a shipped product.</p>
+    <div class="metrics">
+      <div class="metric"><b>4 intents</b><span>Will pay, already paid, needs time, dispute</span></div>
+      <div class="metric"><b>3 gates</b><span>Calling hours, identity check and agent opt-in</span></div>
+      <div class="metric"><b>8 endings</b><span>Every call outcome logged, early exits included</span></div>
+      <div class="metric"><b>7 KPIs</b><span>Defined before build, from right-party contact to log completeness</span></div>
+    </div>
+    <ul class="points">
+      <li><strong>Brief to flow:</strong> Turned a one-page brief into intents, sample phrases in Indonesian and English, and fallback rules, the same way I turned URS documents into FE, BE and QA tasks on e-QMS.</li>
+      <li><strong>Compliance and consent by design:</strong> Calls are placed only within allowed hours, identity is verified before any account detail, and a dispute gets an offer of a human agent rather than an automatic transfer; declining or silence ends the call.</li>
+      <li><strong>Measured from day one:</strong> Each of the 8 endings writes an outcome code, so right-party contact, promise-to-pay, containment and log completeness can be tracked, with an A/B test planned for the opening line.</li>
+    </ul>
+    <a class="doclink" href="assets/voicebot-concept-flow.pdf" target="_blank" rel="noopener">Full flow diagram, intents and test plan (PDF)</a>
+  </article>
+
+  <footer>Muhammad Reza Aditya Herlambang · Featured projects · December 2026</footer>
 </main>
 
 </body>
